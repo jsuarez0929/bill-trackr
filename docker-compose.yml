@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./billtrack-backend
+    ports:
+      - "5001:5001"
+    environment:
+      - DB_PATH=/app/data/bills.db
+    volumes:
+      - billtrack-db:/app/data
+
+  frontend:
+    build: ./billtrack-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  billtrack-db:
